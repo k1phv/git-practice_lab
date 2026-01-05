@@ -23,3 +23,11 @@ def extract_keywords(text, n=5):
 
     sorted_words = sorted(word_count.items(), key=lambda x: x[1], reverse=True)
     return [word for word, count in sorted_words[:n]]
+
+def text_statistics(text):
+    """Полная статистика текста"""
+    return {
+        'words': count_words(text),
+        'characters': count_characters(text),
+        'sentiment': analyze_sentiment(text)
+    }
